@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clipboard-history"
+version = "1.0.0"
+description = "Windows 剪贴板历史管理器 — 记录文字和图片，搜索、置顶、快速回贴"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "History C+V Team"}]
+keywords = ["clipboard", "history", "windows", "paste"]
+dependencies = [
+    "customtkinter>=5.2.0",
+    "pystray>=0.19.0",
+    "Pillow>=10.0.0",
+    "pywin32>=306",
+    "pynput>=1.7.6",
+]
+
+[project.scripts]
+clipboard-history = "clipboard_history.main:main"
+clipboard = "clipboard_history.main:main"
+
+[tool.setuptools]
+packages = ["clipboard_history", "clipboard_history.gui"]
+package-dir = {"clipboard_history" = "src"}
